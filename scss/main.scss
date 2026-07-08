@@ -1,0 +1,68 @@
+@use 'variables' as vars;
+@use 'mixins';
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: vars.$font-stack;
+    color: vars.$text-dark;
+}
+
+.hero{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: vars.$spacing-unit * 2;
+    padding: vars.$spacing-unit * 4;
+    background: vars.$bg-light;
+    text-align: center;
+
+    @include mixins.respond-to(tablet) {
+        flex-direction: row;
+        text-align: left;
+        justify-content: space-between;
+    }
+}
+.hero__title{
+    font-size: 32px;
+
+    @include mixins.respond-to(desktop) {
+        font-size:48px;
+    }
+}
+
+.btn-primary {
+    @include mixins.button-style(vars.$primary-color);
+}
+
+.product-grid{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: vars.$spacing-unit * 2;
+    padding: vars.$spacing-unit * 4;
+
+    @include mixins.respond-to(tablet){
+        grid-template-columns: repeat(auto-fit, minmax (240px, 1fr));
+    }
+}
+.card {
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: vars.$spacing-unit * 2;
+    text-align: center;
+
+    &__title{
+        font-size: 18px;
+        margin-bottom: vars.$spacing-unit;
+    }
+
+    &__price {
+        color: vars.$primary-color;
+        font-weight: 600;
+    }
+}

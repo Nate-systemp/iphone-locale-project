@@ -1,0 +1,20 @@
+$primary-color: #0071e3;
+$text-dark: #1d1d1d;
+$bg-light: #f5f5f5;
+$font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+$spacing-unit: 8px;
+
+$locales: (
+    ph: (
+        currency: "\20B1",
+        currency-position: "before"
+    ),
+    sg: (
+        currency: "S$",
+        currency-position: "before"
+    ),
+    my: (
+        currency: "RM",
+        currency-position: "before"
+    )
+)
